@@ -1,0 +1,173 @@
+datasets:
+  duke:
+    root: "/path/to/dataset"
+    splits: ["train", "val", "test"]
+    tasks:
+      inpainting:
+        query_dir_idx: 0
+        target_dir_idx: 0
+
+task_settings:
+  colorization:
+    label_ext: ".png"
+  denoising:
+    noise_type: "gaussian"          # "gaussian" | "saltpepper"
+    std: 0.15          
+    clip: true                      # clamp after adding noise
+    same_std_for_context: true     # reuse query std for all contexts
+    return_noise: false            # whether dataset returns the epsilon/noise tensor
+  depth_estimation:
+    label_ext: ".npy"
+    num_bins: 256
+    depth_min: 0.0
+    depth_max: 10.0  # or 0.0 if your dataset uses 0 as invalid
+  flip:
+    mode: "horizontal"
+  inpainting:
+    inpaint_fill_value: 0.0
+    proc_mask_kind: ["rectangle", "ellipse"]
+    proc_mask_probs: [0.25, 0.25]
+    same_context_mask: True
+    label_ext: ".png"
+  style-transfer:
+    transfer_mode: "haze_to_clear"
+  segmentation:
+    label_ext: ".png"
+    target_mode: "rgb"
+  rotation:
+    angle: 90
+
+models:
+  NAIVE:
+    mode: "naive_baseline_ctx_target" # set mode of Naive Baseline -> naive_baseline_ctx_target or naive_baseline_query
+    image_size: 224
+    batch_size: 20
+    num_workers: 4
+    max_batches:
+    qualitative_max: 5
+    qualitative_prob: 0.75
+    qualitative_seed: 0
+    context_examples: 1
+
+  MAEVQGAN:
+    mae_checkpoint_url: "https://drive.google.com/file/d/130vNSlqg3faHzVGGh_vkeUUh-2uVX3se/view"
+    vqgan_checkpoint_url: "https://heibox.uni-heidelberg.de/d/8088892a516d4e3baf92/files/?p=%2Fckpts%2Flast.ckpt&dl=1"
+    vqgan_yaml_url: "https://heibox.uni-heidelberg.de/d/8088892a516d4e3baf92/files/?p=%2Fconfigs%2Fmodel.yaml&dl=1"
+    context_examples: 1
+    image_size: 224
+    batch_size: 20
+    max_batches:        
+    num_workers: 4
+    qualitative_max: 30
+    qualitative_prob: 0.70
+    qualitative_seed: 0
+
+  PromptDiffusion:
+    repo_root: "./models/prompt_diffusion/Prompt-Diffusion"
+    hf_repo_id: zhendongw/prompt-diffusion
+    ckpt_filename: network-step=04999.ckpt
+    config_relpath: models/cldm_v15.yaml
+
+    num_samples: 1
+    image_resolution: 512
+    detect_resolution: 512
+    ddim_steps: 100
+    strength: 1.0
+    guess_mode: false
+    seed: 1
+    eta: 0.0
+    scale: 9.0
+
+    max_batches: 
+    qualitative_max: 6
+    qualitative_prob: 0.77
+    qualitative_seed: 0
+    num_workers: 0
+    max_support: 1
+    save_memory: true
+  
+  LVM:
+    repo_root: "./models/lvm/LVM"
+    repo_id: "Emma02/LVM_ckpts"
+    revision: null
+
+    context_frames: 16
+    lvm_side: 256
+
+    device: "cuda"
+    dtype: "float16"        # IMPORTANT for 1080 Ti: use float16 (no bf16)
+
+    batch_size: 1
+    num_workers: 4
+    max_batches: null
+
+    qualitative_max: 20
+    qualitative_prob: 1.0
+    qualitative_seed: 0
+
+    context_examples: 1
+
+    n_candidates: 1
+    temperature: 1.0
+    top_p: 1.0
+    seed: 123
+
+  PAINTER:
+    checkpoint_url: "https://huggingface.co/BAAI/Painter/blob/main/painter_vit_large.pth"
+    arch: "painter_vit_large_patch16_input896x448_win_dec64_8glb_sl1"
+    epoch: 14
+    res: 448
+    image_size: 448
+    try_true_batch: False
+    batch_size: 4
+    max_batches:
+    num_workers: 4
+    qualitative_max: 20
+    qualitative_prob: 0.77
+    qualitative_seed: 0
+    context_examples: 1
+
+  DELVM:
+    variant: "1b"                  # variant can be either 1b or 300m
+    vqgan_folder: "vqgan-f16-8192-laion"  # folder under model_weight_downloads_dir that contains the vqgan zip/extracted
+
+    image_size: 256
+    batch_size: 1
+    max_batches:
+    num_workers: 4
+    qualitative_max: 20
+    qualitative_prob: 1.0
+    qualitative_seed: 0
+    try_true_batch: False
+    context_examples: 1
+    seed: 0
+
+    generation:
+      temperature: 1.0
+      top_p: 0.75
+      do_sample: True
+      num_beams: 1
+      early_stopping: True
+      max_new_tokens: 256
+  SDVICL:
+      image_size: 512
+      max_batches:
+      latents_extraction_path: "/path/to/latents"
+      seed: 0
+      batch_size: 1 # SDVICL operates on batchdim, which does not allow for batchsize > 1
+      num_workers: 4
+      qualitative_max: 20
+      qualitative_prob: 1.0
+      qualitative_seed: 0
+      context_examples: 1
+      num_timesteps: 70
+      cross_attn_64_range_start: 0
+      cross_attn_64_range_end: 100
+      cross_attn_32_range_start: 0
+      cross_attn_32_range_end: 100
+      adain_range_start: 0
+      adain_range_end: 100
+      swap_guidance_scale: 3.5
+      contrast_strength: 1.67
+      skip_steps: 0
+      temperature: .4

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Quo Vadis, Visual In-Context Learning? A Unified Benchmark Across Domains and Tasks">
+  <meta name="description" content="VIBE (Visual In-Context BEnchmark): a unified benchmark evaluating visual in-context learning models across 14 datasets, 6 visual domains, and 12 tasks.">
+  <meta name="keywords" content="VIBE, visual in-context learning, VICL, benchmark, one-shot learning, test-time adaptation, computer vision, ICLR 2027">
+  <meta name="author" content="Pradnya Halady, Jiale Wei, Zdravko Marinov, Alexander Jaus, Simon Reiß">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Karlsruhe Institute of Technology (KIT), CV:HCI">
+  <meta property="og:title" content="Quo Vadis, Visual In-Context Learning? A Unified Benchmark Across Domains and Tasks">
+  <meta property="og:description" content="VIBE (Visual In-Context BEnchmark): a unified benchmark evaluating visual in-context learning models across 14 datasets, 6 visual domains, and 12 tasks.">
+  <meta property="og:url" content="https://seeall-research.github.io/visual-in-context-benchmark/">
+  <!-- TODO: Create a 1200x630px preview image at static/images/social_preview.png if desired -->
+  <meta property="og:image" content="https://seeall-research.github.io/visual-in-context-benchmark/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VIBE: Visual In-Context BEnchmark Overview">
+  <meta property="article:published_time" content="2026-06-09T00:00:00.000Z">
+  <meta property="article:author" content="Pradnya Halady">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Visual In-Context Learning">
+  <meta property="article:tag" content="Benchmark">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- TODO: Replace with your lab/institution or author Twitter/X handles (or remove if unused) -->
+  <meta name="twitter:title" content="Quo Vadis, Visual In-Context Learning? A Unified Benchmark Across Domains and Tasks">
+  <meta name="twitter:description" content="VIBE: a unified benchmark stress-testing visual in-context learning models across 14 datasets, 6 visual domains, and 12 tasks.">
+  <meta name="twitter:image" content="https://seeall-research.github.io/visual-in-context-benchmark/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="VIBE: Visual In-Context BEnchmark Overview">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Quo Vadis, Visual In-Context Learning? A Unified Benchmark Across Domains and Tasks">
+  <meta name="citation_author" content="Halady, Pradnya">
+  <meta name="citation_author" content="Wei, Jiale">
+  <meta name="citation_author" content="Marinov, Zdravko">
+  <meta name="citation_author" content="Jaus, Alexander">
+  <meta name="citation_author" content="Reiß, Simon">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="The Fifteenth International Conference on Learning Representations (ICLR)">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.10967.pdf">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>VIBE: Quo Vadis, Visual In-Context Learning? | ICLR 2027</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/png" sizes="512x512" href="static/images/vibe_logo.png?v=3">
+  <link rel="shortcut icon" type="image/x-icon" href="static/images/favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="512x512" href="static/images/vibe_logo.png?v=3">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Quo Vadis, Visual In-Context Learning? A Unified Benchmark Across Domains and Tasks",
+    "description": "VIBE (Visual In-Context BEnchmark): a unified benchmark evaluating visual in-context learning models across 14 datasets, 6 visual domains, and 12 tasks.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Pradnya Halady",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Jiale Wei",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Zdravko Marinov",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Alexander Jaus",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Simon Reiß",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      }
+    ],
+    "datePublished": "2027",
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Fifteenth International Conference on Learning Representations (ICLR)"
+    },
+    "url": "https://openreview.net/forum?id=q7xUYM0Ucb",
+    "keywords": ["visual in-context learning", "VICL", "VIBE", "benchmark", "one-shot learning", "computer vision"],
+    "abstract": "Visual in-context learning has been proposed as a pathway towards dynamic models that can generate predictions based on a provided context and thereby can adapt to new vision tasks at test-time. Yet, the evaluation of the adaptation capabilities of these models has been limited to narrow setups that mainly mirror tasks or image domains from pre-training for which real adaptation is not required. We address this gap by constructing a broad Visual In-Context BEnchmark (VIBE) with a focus on diverse imaging domains and a wide range of tasks. With this, we are able to get a much clearer picture of the adaptive capabilities of visual in-context models when faced with new image- and task distributions. We stress test eight models on 14 datasets and 12 tasks (in total, we explore 106 dataset-task combinations) and compare them under a unified, reproducible evaluation protocol, in a one-shot setting. Our evaluation uncovers key insights on the state of visual in-context learning, including limitations, systematic failure modes and promising directions. To foster broader evaluation, we openly release our VIBE toolkit.",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- More Works Dropdown (Optional)
+  TODO: Uncomment and populate with related works from your lab if desired.
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from CV:HCI / SEEALL</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Related Paper Title</h5>
+            <p>Brief description of the work.</p>
+            <span class="work-venue">Venue Year</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  -->
+
+  <main id="main-content">
+    <!-- Hero / Header -->
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <div class="vibe-hero-badge">
+                <img src="static/images/vibe_logo.png?v=3" alt="VIBE logo">
+                <span><span class="vibe-v">V</span>isual <span class="vibe-i">I</span>n-Context <span class="vibe-b">B</span><span class="vibe-e">E</span>nchmark (<span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span>)</span>
+              </div>
+              <h1 class="title is-1 publication-title">
+                Quo Vadis, Visual In-Context Learning?<br>
+                <span class="is-size-3 has-text-weight-semibold" style="color: var(--text-secondary);">
+                  A Unified Benchmark Across Domains and Tasks
+                </span>
+              </h1>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <a href="https://seeall.kikit.kit.edu/phalady/" target="_blank" rel="noopener">Pradnya Halady</a><sup>*</sup>,
+                </span>
+                <span class="author-block">
+                  <a href="https://cvhci.iar.kit.edu/people_2640.php" target="_blank" rel="noopener">Jiale Wei</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://cvhci.iar.kit.edu/people_2240.php" target="_blank" rel="noopener">Zdravko Marinov</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://cvhci.iar.kit.edu/people_2206.php" target="_blank" rel="noopener">Alexander Jaus</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://seeall.kikit.kit.edu/reiss/" target="_blank" rel="noopener">Simon Reiß</a><sup>*</sup><a href="mailto:simon.reiss@kit.edu" class="corr-author-link" title="Corresponding author: simon.reiss@kit.edu" aria-label="Email corresponding author Simon Reiß"><sup><i class="fas fa-envelope"></i></sup></a>
+                </span>
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Karlsruhe Institute of Technology (KIT)</span>
+                <br>
+                <span class="publication-venue">ICLR 2027</span>
+                <span class="eql-cntrb">
+                  <small>
+                    <br><sup>*</sup>Indicates Equal Contribution &nbsp;&middot;&nbsp; <i class="fas fa-envelope" aria-hidden="true"></i> Corresponding Author
+                  </small>
+                </span>
+              </div>
+
+              <!-- Affiliation Logos: KIT on top, SEEALL + CV:HCI directly below -->
+              <div class="affiliation-logos-stack" aria-label="Affiliated Institutions and Research Groups">
+                <div class="affiliation-logos">
+                  <a href="https://www.kit.edu/english/" target="_blank" rel="noopener" class="affiliation-logo-link" title="Karlsruhe Institute of Technology (KIT)">
+                    <img src="static/images/logos/kit_logo.svg" alt="Karlsruhe Institute of Technology (KIT) logo">
+                  </a>
+                </div>
+                <div class="affiliation-logos">
+                  <a href="https://seeall.kikit.kit.edu/" target="_blank" rel="noopener" class="affiliation-logo-link affiliation-logo-link--banner" title="SEEALL: Sample-Efficient and Emergent Adaptive Lightweight Learning">
+                    <img src="static/images/logos/seeall_logo.jpg" alt="SEEALL Research Group logo">
+                  </a>
+                  <a href="https://cvhci.iar.kit.edu/" target="_blank" rel="noopener" class="affiliation-logo-link" title="CV:HCI Lab @ KIT">
+                    <img src="static/images/logos/cvhci_logo.jpg" alt="cv:hci @ KIT: Computer Vision for Human-Computer Interaction logo">
+                  </a>
+                </div>
+              </div>
+
+              <div class="column has-text-centered" style="padding-top: 0.35rem; padding-bottom: 0;">
+                <div class="publication-links">
+                  <!-- arXiv -->
+                  <span class="link-block">
+                    <a href="https://arxiv.org/abs/2606.10967" target="_blank" rel="noopener"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="ai ai-arxiv"></i>
+                      </span>
+                      <span>arXiv</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="https://github.com/SEEALL-research/visual-in-context-benchmark" target="_blank" rel="noopener"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaser Figure -->
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="publication-banner zoom-card" style="max-height: none; padding: 1.25rem; background: #ffffff;">
+            <img src="static/images/vibe_overview.jpg" class="zoomable-img" data-caption="VIBE Overview: 14 datasets, 13 tasks across 6 visual domains and 3 task groups (106 dataset-task combinations)." alt="Overview of the Visual In-Context BEnchmark (VIBE) across domains and tasks" style="width: 100%; height: auto;">
+          </div>
+          <h2 class="subtitle has-text-centered" style="margin-top: 1.5rem;">
+            <span class="vibe-v">V</span>isual <span class="vibe-i">I</span>n-Context <span class="vibe-b">B</span><span class="vibe-e">E</span>nchmark (<span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span>) is a unified benchmark for visual in-context learning. It tests 8 models across 14 datasets, 6 visual domains, and 13 tasks (106 dataset-task combinations) in a one-shot image-to-image setting.
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End teaser figure -->
+
+    <!-- Paper Abstract -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Visual in-context learning has been proposed as a pathway towards dynamic models that can generate predictions based on a provided context and thereby can adapt to new vision tasks at test-time. Yet, the evaluation of the adaptation capabilities of these models has been limited to narrow setups that mainly mirror tasks or image domains from pre-training for which real adaptation is not required.
+              </p>
+              <p>
+                We address this gap by constructing a broad <span class="vibe-v">V</span>isual <span class="vibe-i">I</span>n-Context <span class="vibe-b">B</span><span class="vibe-e">E</span>nchmark (<span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span>) with a focus on diverse imaging domains and a wide range of tasks. With this, we are able to get a much clearer picture of the adaptive capabilities of visual in-context models when faced with new image- and task distributions. We stress test eight models on 14 datasets and 12 tasks (in total, we explore 106 dataset–task combinations) and compare them under a unified, reproducible evaluation protocol, in a one-shot setting. Our evaluation uncovers key insights on the state of visual in-context learning, including limitations, systematic failure modes and promising directions. To foster broader evaluation, we openly release our <span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span> toolkit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End paper abstract -->
+
+    <!-- What is Visual In-Context Learning (VICL)? -->
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">What is Visual In-Context Learning?</h2>
+        <div class="columns is-vcentered is-variable is-6">
+          <div class="column is-6 has-text-centered">
+            <div class="vicl-gif-card">
+              <img src="static/images/1-one-example.gif" class="zoomable-img" data-caption="One-shot Visual In-Context Learning: inferring a visual transformation from a single context example and applying it to a query image." alt="Animated illustration of one-shot Visual In-Context Learning (VICL)">
+              <span class="zoom-hint"><i class="fas fa-search-plus"></i> Click to enlarge</span>
+            </div>
+          </div>
+          <div class="column is-6">
+            <div class="content has-text-justified">
+              <p>
+                Visual In-Context Learning (VICL) lets a vision model solve a new task at test time without fine-tuning or gradient updates. Instead, the task is specified through a visual example.
+              </p>
+              <p>
+                We give the model one input-output context example and a new query image. From this example, the model has to infer the visual rule and apply it to the query.
+              </p>
+              <p>
+                <span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span> tests whether current models truly adapt on the fly when domains and tasks change, or whether they simply fall back on tasks seen during pre-training.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End What is VICL -->
+
+    <!-- Visual Domains -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Visual Domains &amp; Datasets</h2>
+        <div class="content has-text-centered" style="max-width: 780px; margin: 0 auto 2rem;">
+          <p style="color: var(--text-secondary);">
+            <span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span> covers 6 visual domains and 14 datasets (106 dataset-task combinations). It goes beyond standard natural images to include aquatic, medical, thermal, structural, artistic, and wildlife scenes.
+          </p>
+        </div>
+
+        <div class="columns is-multiline is-variable is-4">
+          <!-- 1. Aquatic / Underwater -->
+          <div class="column is-one-third-desktop is-half-tablet">
+            <div class="domain-card">
+              <div class="domain-card-media">
+                <img src="static/images/domains/domain_aquatic.jpg" class="zoomable-img" data-caption="Aquatic & Underwater Environments: SUIM, Sea-thru, and ATLANTIS" alt="Sample images from Aquatic and Underwater Environments: SUIM, Sea-thru, ATLANTIS" loading="lazy">
+              </div>
+              <div class="domain-card-body">
+                <div class="domain-card-title">Aquatic &amp; Underwater Environments</div>
+                <div class="domain-card-tags">
+                  <a class="domain-tag" href="https://ieeexplore.ieee.org/abstract/document/9340821/" target="_blank" rel="noopener" title="Islam et al., 2020 (SUIM)">SUIM <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://openaccess.thecvf.com/content_CVPR_2019/html/Akkaynak_Sea-Thru_A_Method_for_Removing_Water_From_Underwater_Images_CVPR_2019_paper.html" target="_blank" rel="noopener" title="Akkaynak &amp; Treibitz, 2019 (Sea-thru)">Sea-thru <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://doi.org/10.1016/j.envsoft.2022.105333" target="_blank" rel="noopener" title="Erfani et al., 2022 (ATLANTIS)">ATLANTIS <i class="fas fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Object- and Human-Centric -->
+          <div class="column is-one-third-desktop is-half-tablet">
+            <div class="domain-card">
+              <div class="domain-card-media">
+                <img src="static/images/domains/domain_object_human.jpg" class="zoomable-img" data-caption="Object- & Human-Centric Scenes: RORD mini, LLVIP, and OpenThermalPose" alt="Sample images from Object- and Human-Centric Scenes: RORD mini, LLVIP, OpenThermalPose" loading="lazy">
+              </div>
+              <div class="domain-card-body">
+                <div class="domain-card-title">Object- &amp; Human-Centric Scenes</div>
+                <div class="domain-card-tags">
+                  <a class="domain-tag" href="https://pdf-files.bmvc2022.org/0542.pdf" target="_blank" rel="noopener" title="Sagong et al., 2022 (RORD)">RORD mini <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://arxiv.org/abs/2108.10831" target="_blank" rel="noopener" title="Jia et al., 2021 (LLVIP)">LLVIP <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://doi.org/10.1109/FG59268.2024.10581992" target="_blank" rel="noopener" title="Kuzdeuov et al., 2024 (OpenThermalPose)">OpenThermalPose <i class="fas fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Medical Images -->
+          <div class="column is-one-third-desktop is-half-tablet">
+            <div class="domain-card">
+              <div class="domain-card-media">
+                <img src="static/images/domains/domain_medical.jpg" class="zoomable-img" data-caption="Medical & Biomedical Imaging: IXI Brain MRI and DUKE OCT" alt="Sample images from Medical and Biomedical Imaging: IXI Brain MRI, DUKE OCT" loading="lazy">
+              </div>
+              <div class="domain-card-body">
+                <div class="domain-card-title">Medical &amp; Biomedical Imaging</div>
+                <div class="domain-card-tags">
+                  <a class="domain-tag" href="https://brain-development.org/ixi-dataset" target="_blank" rel="noopener" title="Brain Development Org (IXI Dataset)">IXI MRI <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4206325/" target="_blank" rel="noopener" title="Srinivasan et al., 2014 (DUKE OCT)">DUKE OCT <i class="fas fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Wildlife and Animal-Centric -->
+          <div class="column is-one-third-desktop is-half-tablet">
+            <div class="domain-card">
+              <div class="domain-card-media">
+                <img src="static/images/domains/domain_wildlife.jpg" class="zoomable-img" data-caption="Wildlife & Animal-Centric Imagery: Caltech Birds (CUB) and AP-10K" alt="Sample images from Wildlife and Animal-Centric Imagery: Caltech Birds, AP-10K" loading="lazy">
+              </div>
+              <div class="domain-card-body">
+                <div class="domain-card-title">Wildlife &amp; Animal-Centric Imagery</div>
+                <div class="domain-card-tags">
+                  <a class="domain-tag" href="https://www.vision.caltech.edu/datasets/cub_200_2011/" target="_blank" rel="noopener" title="Wah et al., 2011 (Caltech-UCSD Birds)">Caltech Birds <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://arxiv.org/abs/2108.12617" target="_blank" rel="noopener" title="Yu et al., 2021 (AP-10K)">AP-10K <i class="fas fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Indoor and Structural -->
+          <div class="column is-one-third-desktop is-half-tablet">
+            <div class="domain-card">
+              <div class="domain-card-media">
+                <img src="static/images/domains/domain_indoor.jpg" class="zoomable-img" data-caption="Indoor & Structural Scenes: NYU Depth V2 and DeepCrack" alt="Sample images from Indoor and Structural Scenes: NYU Depth V2, DeepCrack" loading="lazy">
+              </div>
+              <div class="domain-card-body">
+                <div class="domain-card-title">Indoor &amp; Structural Scenes</div>
+                <div class="domain-card-tags">
+                  <a class="domain-tag" href="https://link.springer.com/chapter/10.1007/978-3-642-33715-4_54" target="_blank" rel="noopener" title="Silberman et al., 2012 (NYU Depth V2)">NYU Depth V2 <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://www.sciencedirect.com/science/article/pii/S0925231219300566" target="_blank" rel="noopener" title="Liu et al., 2019 (DeepCrack)">DeepCrack <i class="fas fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Art, Aesthetics and Photography -->
+          <div class="column is-one-third-desktop is-half-tablet">
+            <div class="domain-card">
+              <div class="domain-card-media">
+                <img src="static/images/domains/domain_arts.jpg" class="zoomable-img" data-caption="Arts, Aesthetics & Photography: DRAM and CDD" alt="Sample images from Arts, Aesthetics and Photography: DRAM, CDD" loading="lazy">
+              </div>
+              <div class="domain-card-body">
+                <div class="domain-card-title">Arts, Aesthetics &amp; Photography</div>
+                <div class="domain-card-tags">
+                  <a class="domain-tag" href="https://arxiv.org/abs/2203.03238" target="_blank" rel="noopener" title="Cohen et al., 2022 (DRAM)">DRAM <i class="fas fa-external-link-alt"></i></a>
+                  <a class="domain-tag" href="https://link.springer.com/chapter/10.1007/978-3-031-72655-2_15" target="_blank" rel="noopener" title="Guo et al., 2024 (CDD)">CDD <i class="fas fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Visual Domains -->
+
+    <!-- Task Groups & Encodings -->
+    <section class="section">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3 has-text-centered">Task Groups &amp; Encodings</h2>
+        <div class="content has-text-justified" style="max-width: 840px; margin: 0 auto 2rem;">
+          <p>
+            VICL models operate strictly on image-to-image tasks. Because of this, we convert every task in <span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span> into a unified 3-channel RGB image encoding, including segmentation masks, bounding boxes, keypoints, edges, and depth maps. Every task can then be prompted in the same image-to-image format and decoded back for evaluation.
+          </p>
+        </div>
+
+        <div class="task-pyramid">
+          <!-- Row 1: Blue: Perception & Localization (5 tasks) -->
+          <div class="task-group-band task-group-band--perception">
+            <div class="task-group-header">
+              <span class="task-group-badge">Perception &amp; Localization</span>
+            </div>
+            <div class="task-group-grid task-group-grid--5">
+              <div class="task-tile">
+                <div class="task-tile-header" title="Semantic Segmentation (Duke)">Semantic Segmentation (Duke)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/01_semantic_segmentation.png" class="zoomable-img" data-caption="Perception & Localization: Semantic Segmentation (Duke), 3-channel RGB mask encoding" alt="Semantic Segmentation (Duke) input and 3-channel RGB encoded target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Edge Detection (DeepCrack)">Edge Detection (DeepCrack)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/02_edge_detection.png" class="zoomable-img" data-caption="Perception & Localization: Edge Detection (DeepCrack), binary boundary contour encoding" alt="Edge Detection (DeepCrack) input and 3-channel RGB encoded target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Depth Estimation (NYU-D V2)">Depth Estimation (NYU-D V2)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/03_depth_estimation.jpg" class="zoomable-img" data-caption="Perception & Localization: Depth Estimation (NYU-D V2), 3-channel depth map encoding" alt="Depth Estimation (NYU-D V2) input and 3-channel RGB encoded target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Object Detection (LLVIP)">Object Detection (LLVIP)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/04_object_detection.png" class="zoomable-img" data-caption="Perception & Localization: Object Detection (LLVIP), channel-coded RGB bounding boxes" alt="Object Detection (LLVIP) input and 3-channel RGB encoded target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Keypoint Detection (CaltechBirds)">Keypoint Detection (CaltechBirds)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/05_keypoint_detection.png" class="zoomable-img" data-caption="Perception & Localization: Keypoint Detection (CaltechBirds), RGB landmark keypoints" alt="Keypoint Detection (CaltechBirds) input and 3-channel RGB encoded target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Green: Restoration & Enhancement (4 tasks) -->
+          <div class="task-group-band task-group-band--restoration">
+            <div class="task-group-header">
+              <span class="task-group-badge">Restoration &amp; Enhancement</span>
+            </div>
+            <div class="task-group-grid task-group-grid--4">
+              <div class="task-tile">
+                <div class="task-tile-header" title="Inpainting (AP-10K)">Inpainting (AP-10K)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/06_inpainting.jpg" class="zoomable-img" data-caption="Restoration & Enhancement: Inpainting (AP-10K), recovering masked image regions" alt="Inpainting (AP-10K) masked input and restored RGB target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Denoising (ATLANTIS)">Denoising (ATLANTIS)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/07_denoising.jpg" class="zoomable-img" data-caption="Restoration & Enhancement: Denoising (ATLANTIS), removing Gaussian noise" alt="Denoising (ATLANTIS) noisy input and clean RGB target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Colorization (SUIM)">Colorization (SUIM)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/08_colorization.jpg" class="zoomable-img" data-caption="Restoration & Enhancement: Colorization (SUIM), grayscale to RGB recovery" alt="Colorization (SUIM) grayscale input and colorized RGB target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Artifact Removal (CDD)">Artifact Removal (CDD)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/09_artifact_removal.jpg" class="zoomable-img" data-caption="Restoration & Enhancement: Artifact Removal (CDD), weather and low-light cleanup" alt="Artifact Removal (CDD) degraded input and clear RGB target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Purple: Manipulation & Transformation (3 tasks) -->
+          <div class="task-group-band task-group-band--manipulation">
+            <div class="task-group-header">
+              <span class="task-group-badge">Manipulation &amp; Transformation</span>
+            </div>
+            <div class="task-group-grid task-group-grid--3">
+              <div class="task-tile">
+                <div class="task-tile-header" title="Modality Transfer (IXI)">Modality Transfer (IXI)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/10_modality_transfer.jpg" class="zoomable-img" data-caption="Manipulation & Transformation: Modality Transfer (IXI), T2 to PD brain MRI" alt="Modality Transfer (IXI) T2 MRI input and PD MRI target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Geometric Transformation (OTP)">Geometric Transformation (OTP)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/11_geometric_transformation.jpg" class="zoomable-img" data-caption="Manipulation & Transformation: Geometric Transformation (OTP), rotation and flip" alt="Geometric Transformation (OTP) input and transformed target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+              <div class="task-tile">
+                <div class="task-tile-header" title="Object Removal (RORD)">Object Removal (RORD)</div>
+                <div class="task-tile-media">
+                  <img src="static/images/tasks/12_object_removal.jpg" class="zoomable-img" data-caption="Manipulation & Transformation: Object Removal (RORD), removing a marked object" alt="Object Removal (RORD) red-bbox input and object-removed target" loading="lazy">
+                  <span class="task-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Task Groups & Encodings -->
+
+    <!-- Evaluated Models -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Evaluated Models</h2>
+        <div class="content has-text-centered" style="max-width: 720px; margin: 0 auto 1.5rem;">
+          <p style="color: var(--text-secondary);">
+            <span class="vibe-brand"><span class="vibe-v">V</span><span class="vibe-i">I</span><span class="vibe-b">B</span><span class="vibe-e">E</span></span> evaluates 8 VICL models covering masked image modeling, autoregressive vision models, and diffusion methods, along with naive baselines. All models are tested under the same one-shot protocol.
+          </p>
+        </div>
+        <div class="table-container" style="max-width: 560px; margin: 0 auto;">
+          <table class="table is-fullwidth is-striped is-hoverable" style="border-radius: var(--border-radius); overflow: hidden;">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Paper</th>
+                <th>Code</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MAE-VQGAN</td>
+                <td><a href="https://arxiv.org/abs/2209.00647" target="_blank" rel="noopener">arXiv:2209.00647</a></td>
+                <td><a href="https://github.com/amirbar/visual_prompting" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td>Painter</td>
+                <td><a href="https://arxiv.org/abs/2212.02499" target="_blank" rel="noopener">arXiv:2212.02499</a></td>
+                <td><a href="https://github.com/baaivision/Painter" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td>LVM</td>
+                <td><a href="https://arxiv.org/abs/2312.00785" target="_blank" rel="noopener">arXiv:2312.00785</a></td>
+                <td><a href="https://github.com/ytongbai/LVM" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td>DeLVM</td>
+                <td><a href="https://arxiv.org/abs/2402.04841" target="_blank" rel="noopener">arXiv:2402.04841</a></td>
+                <td><a href="https://github.com/ggjy/DeLVM" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td>PromptDiffusion</td>
+                <td><a href="https://arxiv.org/abs/2305.01115" target="_blank" rel="noopener">arXiv:2305.01115</a></td>
+                <td><a href="https://github.com/Zhendong-Wang/Prompt-Diffusion" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td>SDVICL</td>
+                <td><a href="https://arxiv.org/abs/2508.09949" target="_blank" rel="noopener">arXiv:2508.09949</a></td>
+                <td><a href="https://github.com/SEEALL-research/visual-in-context-benchmark/tree/main/models/sdvicl" target="_blank" rel="noopener">GitHub (Reimplementation)</a></td>
+              </tr>
+              <tr>
+                <td>Analogist</td>
+                <td><a href="https://arxiv.org/abs/2405.10316" target="_blank" rel="noopener">arXiv:2405.10316</a></td>
+                <td><a href="https://github.com/edward3862/Analogist" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td>IMProv</td>
+                <td><a href="https://arxiv.org/abs/2312.01771" target="_blank" rel="noopener">arXiv:2312.01771</a></td>
+                <td><a href="https://github.com/xvjiarui/IMProv" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- End evaluated models -->
+
+    <!-- Key Findings -->
+    <section class="section">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3 has-text-centered">Key Findings</h2>
+            <div class="content has-text-justified">
+              <ul>
+                <li><strong>Multi-task learners vs. in-context learners:</strong> Many models behave like multi-task switches rather than true in-context learners. They use the context or query appearance to recall pre-trained tasks, and performance drops sharply on out-of-domain (OOD) data and unseen tasks.</li>
+                <li><strong>Visual correspondences are key:</strong> True contextual prediction requires matching relevant regions between the query and the context. This can be built in directly (as in SD-VICL's attention) or learned from unstructured data (as in MAE-VQGAN). When training prompts are always rigidly structured, models have little incentive to learn visual correspondences and take shortcuts instead.</li>
+                <li><strong>Systematic failure modes under OOD shift:</strong> On unfamiliar domains or tasks, models fail in predictable ways. Common failures include falling back to copying the query image, hallucinating content, and hitting discrete codebook limits (such as VQGAN bottlenecks).</li>
+                <li><strong>Ill-posedness and the need for context-sensitive metrics:</strong> A visual example can often be interpreted in more than one valid way. Standard reference metrics like LPIPS can penalize predictions that actually follow the context, showing the need for context-sensitive evaluation metrics.</li>
+              </ul>
+            </div>
+
+            <!-- Qualitative Example: Ill-posedness in VICL -->
+            </div>
+          </div>
+          <div class="illposed-figure">
+            <div class="illposed-row">
+              <!-- Outer Dotted Box: Prompt (Context Example + Query) -->
+              <div class="illposed-prompt-box">
+                <span class="illposed-box-label illposed-box-label--prompt">Prompt</span>
+
+                <!-- Inner Dotted Box: Context Example -->
+                <div class="illposed-context-box">
+                  <span class="illposed-box-label illposed-box-label--context">Context Example</span>
+
+                  <div class="illposed-item">
+                    <div class="illposed-item-label">Input</div>
+                    <img src="static/images/ill_posed/c_in.jpg" class="zoomable-img" data-caption="Context Input: grayscale wolf in snow" alt="Context input: grayscale wolf in snow" loading="lazy">
+                  </div>
+
+                  <span class="illposed-context-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+
+                  <div class="illposed-item">
+                    <div class="illposed-item-label">Target</div>
+                    <img src="static/images/ill_posed/c_out.jpg" class="zoomable-img" data-caption="Context Target: colorized wolf in snow" alt="Context target: colorized wolf in snow" loading="lazy">
+                  </div>
+                </div>
+
+                <!-- Query inside Prompt -->
+                <div class="illposed-query-wrap">
+                  <div class="illposed-item">
+                    <div class="illposed-item-label">Query</div>
+                    <img src="static/images/ill_posed/query.jpg" class="zoomable-img" data-caption="Query: grayscale bison" alt="Query: grayscale bison" loading="lazy">
+                  </div>
+                </div>
+              </div>
+
+              <div class="illposed-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+
+              <!-- Model Predictions & Ground-truth -->
+              <div class="illposed-outputs">
+                <div class="illposed-item">
+                  <div class="illposed-item-label">SD-VICL Pred.</div>
+                  <img src="static/images/ill_posed/sdvicl_pred.jpg" class="zoomable-img" data-caption="SD-VICL Prediction (LPIPS 0.669): transfers the snowy context colors onto the bison" alt="SD-VICL prediction: bison colorized with snowy background" loading="lazy">
+                  <span class="illposed-metric">LPIPS 0.669</span>
+                </div>
+
+                <div class="illposed-item">
+                  <div class="illposed-item-label">LVM Pred.</div>
+                  <img src="static/images/ill_posed/lvm_pred.jpg" class="zoomable-img" data-caption="LVM Prediction (LPIPS 0.638): predicts green foliage closer to ground truth" alt="LVM prediction: bison colorized with green grass and trees" loading="lazy">
+                  <span class="illposed-metric illposed-metric--best">LPIPS 0.638</span>
+                </div>
+
+                <div class="illposed-item">
+                  <div class="illposed-item-label">Ground-truth</div>
+                  <img src="static/images/ill_posed/ground_truth.jpg" class="zoomable-img" data-caption="Ground-truth: original color photo of the bison in grass" alt="Ground-truth color image of the bison" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="has-text-centered is-size-6" style="color: var(--text-secondary); margin-top: 0.9rem; max-width: 820px; margin-left: auto; margin-right: auto;">
+            Example of ill-posedness in VICL: The prompt contains a snowy wolf colorization context example with a grayscale bison query. The model SD-VICL transfers the snowy colors from the context (LPIPS <code>0.669</code>), while LVM predicts green foliage closer to the ground truth (LPIPS <code>0.638</code>). Reference-only metrics miss this context fidelity.
+          </p>
+        </div>
+      </section>
+      <!-- End key findings -->
+
+    <!-- Optional Sections (Video Presentation, Video Carousel, Poster)
+    TODO: Uncomment any of the blocks below when you have a talk video, demo clips, or ICLR poster PDF.
+
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-3 has-text-centered">Video Presentation</h2>
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <div class="publication-video">
+                <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small is-light">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-3 has-text-centered">Poster</h2>
+          <iframe src="static/pdfs/poster.pdf" width="100%" height="550"></iframe>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <!-- BibTeX Citation -->
+    <section class="section hero is-light" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title">BibTeX</h2>
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <i class="fas fa-copy"></i>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@inproceedings{halady2027quo,
+  title     = {Quo Vadis, Visual In-Context Learning? A Unified Benchmark Across Domains and Tasks},
+  author    = {Pradnya Halady and Jiale Wei and Zdravko Marinov and Alexander Jaus and Simon Rei{\ss}},
+  booktitle = {The Fifteenth International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=q7xUYM0Ucb}
+}</code></pre>
+      </div>
+    </section>
+    <!-- End BibTeX citation -->
+
+    <!-- Acknowledgments and Disclosure of Funding -->
+    <section class="section" id="acknowledgments">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3 has-text-centered">Acknowledgments and Disclosure of Funding</h2>
+            <div class="content has-text-justified">
+              <p>
+                This work was supported by funding from the pilot program Core-Informatics of the Helmholtz Association (HGF) and by the joint research school &ldquo;HIDSS4Health &ndash; Helmholtz Information and Data Science School for Health&rdquo;. The authors gratefully acknowledge the computing time provided on the high-performance computer HoreKa by the National High-Performance Computing Center at KIT (NHR@KIT). This center is jointly supported by the Federal Ministry of Education and Research and the Ministry of Science, Research and the Arts of Baden-W&uuml;rttemberg, as part of the National High-Performance Computing (NHR) joint funding program (<a href="https://www.nhr-verein.de/en/our-partners" target="_blank" rel="noopener">https://www.nhr-verein.de/en/our-partners</a>). HoreKa is partly funded by the German Research Foundation (DFG). The authors acknowledge support by the state of Baden-W&uuml;rttemberg through bwHPC. This work was performed with the help of the Large Scale Data Facility at the Karlsruhe Institute of Technology funded by the Ministry of Science, Research and the Arts Baden-W&uuml;rttemberg and by the Federal Ministry of Education and Research.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Acknowledgments -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br>
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image / GIF Zoom Lightbox Modal -->
+  <div id="imageLightbox" class="image-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image preview" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close enlarged view">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+</body>
+</html>

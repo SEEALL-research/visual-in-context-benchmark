@@ -1,0 +1,36 @@
+name: qwen3vl-vllm
+# Environment for offline VLM prompt extraction with Qwen/Qwen3-VL-8B-Instruct
+# served via vLLM. Used by:
+#   - prompt_generation/generate_analogist_prompts.py
+#   - prompt_generation/generate_improv_prompts.py
+#
+# Unlike the other VIBE envs, torch and transformers are intentionally left
+# unpinned here so vLLM resolves a CUDA-matched torch build and compatible
+# transformers release automatically.
+#
+# Note for clusters without nvcc >= 12.8: newer vLLM builds may attempt to
+# JIT-compile FlashInfer sampling kernels at startup. Since all VIBE prompt
+# generators decode greedily (temperature=0.0), you can disable FlashInfer JIT
+# before running:
+#   export VLLM_USE_FLASHINFER_SAMPLER=0
+#   export VLLM_ATTENTION_BACKEND=FLASH_ATTN
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools
+  - wheel
+  - pip:
+      # Serving stack (pulls CUDA-matched torch, transformers, tokenizers, accelerate)
+      - vllm>=0.17.0
+      - qwen-vl-utils
+
+      # Dependencies used by prompt_generation/ and dataset_utils.vicl grid rendering
+      - pandas>=2.0
+      - Pillow>=10.0
+      - numpy
+      - PyYAML>=6.0
+      - tqdm>=4.66
+      - matplotlib
+      - opencv-python-headless

@@ -1,0 +1,55 @@
+name: LVM
+
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - setuptools
+  - wheel
+  - packaging
+
+  - pip:
+      - absl-py==2.3.1
+      - accelerate==0.24.1
+      - datasets==2.14.7
+      - einops==0.8.2
+      - evaluate==0.4.6
+      - fsspec==2023.10.0
+      - gdown==5.2.1
+      - huggingface-hub==0.19.4
+      - imageio==2.37.2
+      - jsonlines==4.0.0
+      - lm_eval==0.4.1
+      - lpips==0.1.4
+      - matplotlib==3.10.8
+      - ml_collections==1.1.0
+      - mlxu==0.1.11
+      - numpy==1.26.4
+      - opencv-python-headless==4.9.0.80
+      - pandas==2.3.3
+      - peft==0.6.2
+      - pillow==10.4.0
+      - protobuf==6.33.4
+      - PyYAML==6.0.3
+      - regex==2026.1.15
+      - requests==2.32.5
+      - rouge_score==0.1.2
+      - sacrebleu==2.6.0
+      - safetensors==0.7.0
+      - scikit-image==0.25.2
+      - scikit-learn==1.8.0
+      - scipy==1.17.0
+      - sentencepiece==0.2.1
+      - sqlitedict==2.1.0
+      - timm==1.0.24
+      - tokenizers==0.13.3
+      - torch==2.7.1
+      - torchaudio==2.7.1
+      - torchvision==0.22.1
+      - tqdm==4.67.1
+      - transformers==4.31.0
+      - wandb==0.24.0

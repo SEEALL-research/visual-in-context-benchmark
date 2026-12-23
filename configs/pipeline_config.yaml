@@ -1,0 +1,135 @@
+download_and_preprocessing:
+  train_val_test_split: "25:25:50"
+  datasets:
+    ap_10k:
+      url: "https://drive.google.com/file/d/1-FNNGcdtAQRehYYkGY1y4wzFNg4iWNad/view"
+      tasks: [rgb, object-detection, keypoint-detection]
+      # ViCL tasks to generate per-task easy_split_<task>.csv files for.
+      # The embedding modality for each task is looked up from
+      # context_set_selection.task_clip_modality below.
+      vicl_tasks: [colorization, inpainting, denoising]
+    atlantis: 
+      url: "https://github.com/smhassanerfani/atlantis/archive/refs/heads/master.zip"
+      tasks: [rgb, segmentation]
+      vicl_tasks: [colorization, inpainting, denoising]
+    caltech_birds:
+      url: "https://data.caltech.edu/records/20098"
+      tasks: [rgb, object-detection, keypoint-detection]
+      vicl_tasks: [colorization, inpainting, denoising]
+    cdd:
+      url: "https://huggingface.co/datasets/gy65896/CDD-11/resolve/main/test.zip"
+      # url: "https://huggingface.co/datasets/gy65896/CDD-11/resolve/main/CDD-11_test.zip"
+      tasks: [clear, haze, haze_rain, haze_snow, low, low_haze, low_haze_rain, low_haze_snow, low_rain, low_snow, rain, snow]
+      vicl_tasks: [colorization, denoising, inpainting]
+      # Per-corruption easy_split CSVs for style-transfer.  Each entry produces
+      # easy_split_<corruption>.csv by CLIP-encoding the corresponding input
+      # folder (e.g. easy_split_haze.csv from folder 1).  Names must match the
+      # transfer_mode prefix used in the per-corruption 01-shot YAML configs
+      # (e.g. transfer_mode: "haze_to_clear" -> easy_split_haze.csv).
+      corruption_easy_splits:
+        haze:          1
+        haze-rain:     2
+        haze-snow:     3
+        low:           4
+        low-haze:      5
+        low-haze-rain: 6
+        low-haze-snow: 7
+        low-rain:      8
+        low-snow:      9
+        rain:          10
+        snow:          11
+    deep_crack:
+      url: "https://github.com/yhlleo/DeepCrack/archive/refs/heads/master.zip"
+      tasks: [rgb, edge-detection]
+      vicl_tasks: [colorization, inpainting, denoising]
+    dme_duke_edge:
+      url: "http://www.duke.edu/~sf59/Datasets/2015_BOE_Chiu2.zip"
+      tasks: [grayscale, edge-detection]
+    dme_duke_seg:
+      url: "http://www.duke.edu/~sf59/Datasets/2015_BOE_Chiu2.zip"
+      tasks: [grayscale, segmentation]
+      vicl_tasks: [inpainting, denoising]
+    dram:
+      url: "https://faculty.runi.ac.il/arik/site/artseg/DRAM_processed.zip"
+      tasks: [rgb, segmentation]
+      vicl_tasks: [colorization, denoising, inpainting]
+    ixi_axial:
+      url: "http://biomedic.doc.ic.ac.uk/brain-development/downloads/IXI/"
+      tasks: [T2, PD]
+      vicl_tasks: [inpainting, denoising]
+    ixi_coronal:
+      url: "http://biomedic.doc.ic.ac.uk/brain-development/downloads/IXI/"
+      tasks: [T2, PD]
+      vicl_tasks: [inpainting, denoising]
+    ixi_sagittal:
+      url: "http://biomedic.doc.ic.ac.uk/brain-development/downloads/IXI/"
+      tasks: [T2, PD]
+      vicl_tasks: [inpainting, denoising]
+    llvip:
+      url: "https://drive.google.com/file/d/1VTlT3Y7e1h-Zsne4zahjx5q0TK2ClMVv/view?usp=sharing"
+      tasks: [rgb, infrared, object-detection]
+      vicl_tasks: [colorization, inpainting, denoising]
+    nyu_depth_v2:
+      url: "http://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat"
+      tasks: [rgb, segmentation, depth]
+      vicl_tasks: [colorization, inpainting, denoising]
+    open_thermal_pose:
+      url: "https://huggingface.co/datasets/issai/OpenThermalPose/resolve/main/OpenThermalPose.zip"
+      tasks: [rgb, keypoint-detection]
+      vicl_tasks: [colorization, denoising, inpainting]
+    rord_mini:
+      url: "https://drive.google.com/drive/folders/12LA53ZPAG1uxdVXsn90L2qe6zCcp6aGF"
+      tasks: [rgb, red-bbox-approach, gray-inpainting-approach]
+      vicl_tasks: [colorization, denoising, inpainting, object-removal]
+      # Per-task CLIP embedding folder: object-removal reads folder 1 (red-bbox input)
+      # so retrieved neighbours show the same bounding-box annotation style; all other
+      # tasks embed folder 0 (clean RGB).  Mirrors pipeline_2_config.yaml query_dir_idx.
+      vicl_task_query_dirs:
+        object-removal: 1
+    sea_thru:
+      url: "https://www.kaggle.com/datasets/colorlabeilat/seathru-dataset"
+      tasks: [rgb, depth]
+      vicl_tasks: [colorization, denoising, inpainting]
+    suim:
+      url: "https://drive.google.com/file/d/1uEnlqKrlt6lITc_i80NTtb7iHGcO47sU/view?usp=sharing"
+      tasks: [rgb, segmentation]
+      vicl_tasks: [colorization, denoising, inpainting]
+
+context_set_selection:
+  k: 32
+  only_random: False
+  seed: 42
+
+  # Rendering applied to each image BEFORE CLIP encoding for per-task easy_split
+  # CSVs.  Parameters must match the VicLDatasetFromCSV settings used at inference
+  # time (pipeline_2_config.yaml task_settings) so that retrieved neighbours reflect
+  # what the model actually sees.  Seeds are derived deterministically per image index,
+  # identical to VicLDatasetFromCSV._gen_procedural_mask / _apply_denoise_noise.
+  task_render_settings:
+    denoising:
+      noise_type: "gaussian"
+      std: 0.15
+      clip: true
+    inpainting:
+      fill_value: 0.0
+      mask_kind: "rectangle"
+      size_range: [0.25, 0.25]
+
+  # Embedding modality used when building easy_split_<task>.csv via CLIP.
+  # "grayscale" converts each image to luminance before encoding so that
+  # color information — which is the label for colorization — is not
+  # embedded into the retrieval index (label leakage prevention).
+  # All other tasks use "rgb" (the actual input modality at inference time).
+  task_clip_modality:
+    colorization:       "grayscale"
+    denoising:          "rgb"
+    inpainting:         "rgb"
+    flip:               "rgb"
+    rotation:           "rgb"
+    segmentation:       "rgb"
+    depth:              "rgb"
+    edge-detection:     "rgb"
+    object-detection:   "rgb"
+    keypoint-detection: "rgb"
+    style-transfer:     "rgb"
+    object-removal:     "rgb"

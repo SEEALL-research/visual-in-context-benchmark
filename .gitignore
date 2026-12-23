@@ -1,0 +1,4 @@
+evaluate/__pycache__/*
+slurm*
+wandb/*
+__pycache__/

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="516" viewBox="0 0 1440 516" version="1.1">
+  <defs>
+    <style>
+      .stage-title { font-family: 'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #111827; }
+      .node-text   { font-family: 'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif; font-size: 16.5px; font-weight: 500; fill: #111827; text-anchor: middle; }
+      .badge-text  { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 14.5px; font-weight: 500; fill: #1f2937; text-anchor: middle; }
+      .legend-text { font-family: 'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif; font-size: 14.5px; font-weight: 500; fill: #111827; }
+    </style>
+  </defs>
+
+  <!-- White background -->
+  <rect x="0" y="0" width="1440" height="516" fill="#ffffff"/>
+
+  <!-- ==================== STAGE 1 ==================== -->
+  <rect x="56" y="20" width="1352" height="190" rx="18" ry="18" fill="#f1f2f4" stroke="#252f38" stroke-width="2"/>
+  <text x="84" y="58" class="stage-title">Stage 1: Offline Dataset Preparation</text>
+
+  <!-- Stage 1 badge -->
+  <rect x="1264" y="34" width="118" height="30" rx="5" ry="5" fill="#f1f2f4" stroke="#9aa4b2" stroke-width="1.2"/>
+  <text x="1323" y="54" class="badge-text">pipeline.py</text>
+
+  <!-- Raw Datasets (Cylinder) -->
+  <path d="M 84 95 L 84 169 A 87 12 0 0 0 258 169 L 258 95 Z" fill="#d8f0d3" stroke="#2e6f34" stroke-width="2"/>
+  <ellipse cx="171" cy="95" rx="87" ry="12" fill="#e4f5e0" stroke="#2e6f34" stroke-width="2"/>
+  <text x="171" y="140" class="node-text">Raw Datasets</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="258" y1="132" x2="287" y2="132" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="297,132 285,126 285,138" fill="#111827"/>
+
+  <!-- Download & Extract -->
+  <rect x="298" y="83" width="174" height="98" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="2"/>
+  <text x="385" y="128" class="node-text">Download &amp;</text>
+  <text x="385" y="150" class="node-text">Extract</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="472" y1="132" x2="501" y2="132" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="511,132 499,126 499,138" fill="#111827"/>
+
+  <!-- Standardize Format -->
+  <rect x="512" y="83" width="178" height="98" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="2"/>
+  <text x="601" y="128" class="node-text">Standardize</text>
+  <text x="601" y="150" class="node-text">Format</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="690" y1="132" x2="719" y2="132" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="729,132 717,126 717,138" fill="#111827"/>
+
+  <!-- Generate Metadata CSV -->
+  <rect x="730" y="83" width="184" height="98" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="2"/>
+  <text x="822" y="128" class="node-text">Generate</text>
+  <text x="822" y="150" class="node-text">Metadata CSV</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="914" y1="132" x2="943" y2="132" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="953,132 941,126 941,138" fill="#111827"/>
+
+  <!-- Context Selection -->
+  <rect x="954" y="83" width="170" height="98" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="2"/>
+  <text x="1039" y="128" class="node-text">Context</text>
+  <text x="1039" y="150" class="node-text">Selection</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="1124" y1="132" x2="1153" y2="132" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="1163,132 1151,126 1151,138" fill="#111827"/>
+
+  <!-- Unified Dataset Structure (Cylinder) -->
+  <path d="M 1164 95 L 1164 169 A 109 13 0 0 0 1382 169 L 1382 95 Z" fill="#d8f0d3" stroke="#2e6f34" stroke-width="2"/>
+  <ellipse cx="1273" cy="95" rx="109" ry="13" fill="#e4f5e0" stroke="#2e6f34" stroke-width="2"/>
+  <text x="1273" y="131" class="node-text">Unified Dataset</text>
+  <text x="1273" y="153" class="node-text">Structure</text>
+
+  <!-- ==================== STAGE 2 ==================== -->
+  <rect x="56" y="256" width="1352" height="190" rx="18" ry="18" fill="#f1f2f4" stroke="#252f38" stroke-width="2"/>
+  <text x="84" y="294" class="stage-title">Stage 2: Online Inference &amp; Evaluation</text>
+
+  <!-- Stage 2 badge -->
+  <rect x="1250" y="270" width="132" height="30" rx="5" ry="5" fill="#f1f2f4" stroke="#9aa4b2" stroke-width="1.2"/>
+  <text x="1316" y="290" class="badge-text">pipeline_2.py</text>
+
+  <!-- Dash-dot connector from Stage 1 Unified Dataset Structure to Stage 2 Online Task Synthesis -->
+  <path d="M 1273 182 L 1273 233 L 24 233 L 24 368 L 73 368" fill="none" stroke="#111827" stroke-width="2.2" stroke-dasharray="10,6,2,6"/>
+  <polygon points="83,368 71,362 71,374" fill="#111827"/>
+
+  <!-- Online Task Synthesis & Prompt Assembly -->
+  <rect x="84" y="319" width="244" height="98" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="2"/>
+  <text x="206" y="364" class="node-text">Online Task Synthesis</text>
+  <text x="206" y="386" class="node-text">&amp; Prompt Assembly</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="328" y1="368" x2="359" y2="368" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="369,368 357,362 357,374" fill="#111827"/>
+
+  <!-- VICL Model Inference (Evaluated VICL Model) -->
+  <rect x="370" y="319" width="218" height="98" rx="16" ry="16" fill="#f8cecc" stroke="#c93b3b" stroke-width="2.4"/>
+  <text x="479" y="364" class="node-text">VICL Model</text>
+  <text x="479" y="386" class="node-text">Inference</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="588" y1="368" x2="619" y2="368" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="629,368 617,362 617,374" fill="#111827"/>
+
+  <!-- Decode & Post-process -->
+  <rect x="630" y="319" width="216" height="98" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="2"/>
+  <text x="738" y="364" class="node-text">Decode &amp;</text>
+  <text x="738" y="386" class="node-text">Post-process</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="846" y1="368" x2="877" y2="368" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="887,368 875,362 875,374" fill="#111827"/>
+
+  <!-- Per-Task Evaluation (Diamond) -->
+  <polygon points="998,312 1108,368 998,424 888,368" fill="#f6c4a0" stroke="#c86d3b" stroke-width="2.2"/>
+  <text x="998" y="364" class="node-text">Per-Task</text>
+  <text x="998" y="386" class="node-text">Evaluation</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="1108" y1="368" x2="1135" y2="368" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="1145,368 1133,362 1133,374" fill="#111827"/>
+
+  <!-- Metrics & Qualitative Outputs (Cylinder) -->
+  <path d="M 1146 331 L 1146 405 A 118 13 0 0 0 1382 405 L 1382 331 Z" fill="#d8f0d3" stroke="#2e6f34" stroke-width="2"/>
+  <ellipse cx="1264" cy="331" rx="118" ry="13" fill="#e4f5e0" stroke="#2e6f34" stroke-width="2"/>
+  <text x="1264" y="367" class="node-text">Metrics &amp;</text>
+  <text x="1264" y="389" class="node-text">Qualitative Outputs</text>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="444" y="472" width="18" height="18" fill="#d8f0d3" stroke="#2e6f34" stroke-width="1.8"/>
+  <text x="472" y="486" class="legend-text">Data / Storage Artifact</text>
+
+  <rect x="670" y="472" width="18" height="18" fill="#bdd7f3" stroke="#1f3a5c" stroke-width="1.8"/>
+  <text x="698" y="486" class="legend-text">Processing Step</text>
+
+  <rect x="850" y="472" width="18" height="18" rx="4" ry="4" fill="#f8cecc" stroke="#c93b3b" stroke-width="1.8"/>
+  <text x="878" y="486" class="legend-text">Evaluated VICL Model</text>
+</svg>

@@ -1,0 +1,66 @@
+name: MAEVQGAN
+
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.13
+  - pip
+  - setuptools
+  - wheel
+  - packaging
+
+  - pip:
+      # Core ML / vision stack
+      - torch==2.7.1
+      - torchaudio==2.7.1
+      - torchvision==0.22.1
+      - timm==0.9.12
+      - pytorch-lightning==2.5.5
+      - torchmetrics==1.8.2
+      - lpips==0.1.4
+      - safetensors==0.6.2
+
+      # Numerical / scientific stack
+      - numpy==2.2.6
+      - scipy==1.16.0
+      - pandas==2.3.1
+      - scikit-image==0.26.0
+      - scikit-learn==1.7.1
+      - h5py==3.14.0
+
+      # Image / annotation processing
+      - pillow==12.1.1
+      - opencv-python-headless==4.12.0.88
+      - imageio==2.37.0
+      - tifffile==2026.1.14
+      - pycocotools==2.0.10
+      - nibabel==5.3.2
+      - cmap==0.7.2
+
+      # Configs / utilities
+      - PyYAML==6.0.3
+      - omegaconf==2.3.0
+      - tqdm==4.67.1
+      - requests==2.32.4
+      - gdown==5.2.0
+      - huggingface-hub==0.36.0
+      - einops==0.8.1
+
+      # Dataset download / extraction helpers
+      - beautifulsoup4==4.14.3
+      - lxml==6.1.0
+      - rarfile==4.2
+      - patool==4.0.1
+
+      # Plotting / reporting
+      - matplotlib==3.10.3
+      - seaborn==0.13.2
+      - img2pdf==0.6.3
+      - pikepdf==10.5.1
+
+      # Optional notebook support
+      - ipykernel==6.29.5
+      - ipython==9.1.0
